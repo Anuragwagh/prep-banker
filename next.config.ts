@@ -70,7 +70,7 @@ const nextConfig: NextConfig = {
       },
       // 2. Short Cache: Current Affairs, Quiz listings, and Blogs (changes daily)
       {
-        source: '/(current-affairs|blogs|sbi-po-quiz|ibps-po-quiz)',
+        source: '/(current-affairs|blog|sbi-po-quiz|ibps-po-quiz)',
         headers: [
           { key: 'Cache-Control', value: 'public, s-maxage=600, stale-while-revalidate=3600' },
         ],
@@ -82,7 +82,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/blogs/:slug',
+        source: '/blog/:slug',
         headers: [
           { key: 'Cache-Control', value: 'public, s-maxage=600, stale-while-revalidate=3600' },
         ],
@@ -133,6 +133,8 @@ const nextConfig: NextConfig = {
       },
       // Redirect old slug patterns to canonical
       { source: '/home', destination: '/', permanent: true },
+      { source: '/blogs', destination: '/blog', permanent: true },
+      { source: '/blogs/:path*', destination: '/blog/:path*', permanent: true },
       { source: '/sbi-po-ibps-po-quiz', destination: '/sbi-po-quiz', permanent: true },
       { source: '/sbi-po-previous-year-question-papers', destination: '/sbi-po/previous-year-papers', permanent: true },
       { source: '/ibps-po-previous-year-question-papers', destination: '/ibps-po/previous-year-papers', permanent: true },

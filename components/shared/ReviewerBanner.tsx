@@ -15,14 +15,14 @@ export default function ReviewerBanner() {
   // Determine page type
   const isSbi = pathname.startsWith('/sbi-po');
   const isIbps = pathname.startsWith('/ibps-po');
-  const isBlog = pathname.startsWith('/blogs/');
+  const isBlog = pathname.startsWith('/blog/');
   const isCA = pathname.startsWith('/current-affairs/');
 
-  // Exclude non-content pages or base /blogs listing or base /current-affairs listing
+  // Exclude non-content pages or base /blog listing or base /current-affairs listing
   if (!isSbi && !isIbps && !isBlog && !isCA) {
     return null;
   }
-  if (pathname === '/blogs' || pathname === '/current-affairs') {
+  if (pathname === '/blog' || pathname === '/current-affairs') {
     return null;
   }
 
@@ -31,7 +31,7 @@ export default function ReviewerBanner() {
   let date = 'July 10, 2026';
 
   if (isBlog) {
-    const slug = pathname.replace('/blogs/', '');
+    const slug = pathname.replace('/blog/', '');
     const blog = BLOGS.find(b => b.slug === slug);
     if (blog) {
       date = blog.updatedAt || blog.publishedAt;
