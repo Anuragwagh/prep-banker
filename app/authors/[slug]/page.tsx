@@ -60,7 +60,7 @@ export default async function AuthorProfilePage({ params }: PageProps) {
     ...writtenExams,
     ...writtenBlogs.map(b => ({
       title: b.title,
-      href: `/blogs/${b.slug}`,
+      href: `/blog/${b.slug}`,
       category: b.category
     }))
   ];

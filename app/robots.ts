@@ -7,7 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: [
         '/current-affairs/',
-        '/blogs/',
       ],
     },
     sitemap: 'https://prepbanker.com/sitemap.xml',
